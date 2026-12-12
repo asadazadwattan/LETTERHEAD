@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Letterhead Studio Enterprise 3D - Azad Wattan General Trading Co.</title>
 
+  <!-- Multilingual Web Fonts (Urdu Nastaliq, Pashto Naskh & Arabic) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Gulzar&family=Lateef:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <!-- Firebase App & Realtime Database SDKs -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
@@ -995,6 +1000,79 @@
       margin: 10px 0;
     }
 
+    /* RTL, Pashto & Urdu Typography Polish */
+    .content-area[dir="rtl"],
+    .content-area [dir="rtl"] {
+      text-rendering: optimizeLegibility;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    }
+
+    .content-area[dir="rtl"] th,
+    .content-area[dir="rtl"] td,
+    .content-area [dir="rtl"] th,
+    .content-area [dir="rtl"] td {
+      text-align: right;
+    }
+
+    .content-area[dir="rtl"] ul,
+    .content-area[dir="rtl"] ol,
+    .content-area [dir="rtl"] ul,
+    .content-area [dir="rtl"] ol {
+      padding-left: 0;
+      padding-right: 22px;
+    }
+
+    .content-area[lang="ur"],
+    .content-area [lang="ur"] {
+      word-spacing: 1px;
+    }
+
+    /* Custom Font List in Sidebar */
+    .custom-font-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .custom-font-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 5px 8px;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .custom-font-item:hover {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .custom-font-item.active {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    .custom-font-preview {
+      font-size: 13px;
+      color: var(--text-main);
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .custom-font-meta {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
     /* ================= 5. FLOATING CONTEXTUAL SELECTION BUBBLE ================= */
     .selection-bubble {
       position: absolute;
@@ -1431,13 +1509,32 @@
   <nav class="formatting-toolbar">
     <!-- Font & Size -->
     <div class="tool-group">
-      <select class="tool-select" id="fontFamilySelect" onchange="changeFontFamily(this.value)" title="Font Family">
-        <option value="Arial, sans-serif">Arial</option>
-        <option value="'Times New Roman', serif">Times New Roman</option>
-        <option value="'Calibri', sans-serif">Calibri</option>
-        <option value="'Georgia', serif">Georgia</option>
-        <option value="'Traditional Arabic', 'Amiri', Tahoma, sans-serif">Traditional Arabic</option>
-        <option value="'Amiri', serif">Amiri (Arabic Formal)</option>
+      <select class="tool-select" id="fontFamilySelect" onchange="changeFontFamily(this.value)" title="Font Family (Applies to selected text or entire page)">
+        <optgroup label="English / Latin">
+          <option value="Arial, sans-serif">Arial</option>
+          <option value="'Times New Roman', serif">Times New Roman</option>
+          <option value="'Calibri', sans-serif">Calibri</option>
+          <option value="'Georgia', serif">Georgia</option>
+        </optgroup>
+        <optgroup label="Urdu Fonts (اردو)">
+          <option value="'Noto Nastaliq Urdu', serif">Urdu: Noto Nastaliq Urdu</option>
+          <option value="'Gulzar', serif">Urdu: Gulzar (Modern Nastaliq)</option>
+          <option value="'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif">Urdu: Jameel Noori Nastaleeq</option>
+          <option value="'Noto Naskh Arabic', serif">Urdu: Noto Naskh (Tables)</option>
+        </optgroup>
+        <optgroup label="Pashto Fonts (پښتو)">
+          <option value="'Scheherazade New', 'Noto Naskh Arabic', serif">Pashto: Scheherazade New (Formal)</option>
+          <option value="'Lateef', 'Noto Naskh Arabic', serif">Pashto: Lateef (Editorial)</option>
+          <option value="'Vazirmatn', 'Noto Sans Arabic', sans-serif">Pashto: Vazirmatn (Modern)</option>
+          <option value="'Noto Naskh Arabic', serif">Pashto: Noto Naskh Arabic</option>
+          <option value="'Noto Sans Arabic', sans-serif">Pashto: Noto Sans (Bold/Clean)</option>
+          <option value="'Bahij Zar', 'Bahij Helvetica Neue', 'Scheherazade New', 'Noto Naskh Arabic', serif">Pashto: Bahij Zar / Official</option>
+        </optgroup>
+        <optgroup label="Arabic Fonts (عربي)">
+          <option value="'Traditional Arabic', 'Amiri', Tahoma, sans-serif">Arabic: Traditional Arabic</option>
+          <option value="'Amiri', serif">Arabic: Amiri (Formal)</option>
+        </optgroup>
+        <optgroup label="⭐ Custom Uploaded Fonts" id="customFontOptGroup"></optgroup>
       </select>
 
       <select class="tool-select" id="fontSizeSelect" onchange="changeFontSize(this.value)" title="Font Size">
@@ -1447,13 +1544,21 @@
         <option value="15px" selected>15 px</option>
         <option value="16px">16 px</option>
         <option value="18px">18 px</option>
+        <option value="20px">20 px</option>
+        <option value="22px">22 px</option>
+        <option value="24px">24 px</option>
+        <option value="28px">28 px</option>
       </select>
 
-      <select class="tool-select" id="lineHeightSelect" onchange="changeLineHeight(this.value)" title="Line Spacing">
+      <select class="tool-select" id="lineHeightSelect" onchange="changeLineHeight(this.value)" title="Line Spacing (2.0x–2.4x recommended for Urdu Nastaliq)">
         <option value="1.2">1.2x</option>
         <option value="1.4">1.4x</option>
         <option value="1.6" selected>1.6x</option>
         <option value="1.8">1.8x</option>
+        <option value="2.0">2.0x</option>
+        <option value="2.2">2.2x</option>
+        <option value="2.4">2.4x</option>
+        <option value="2.6">2.6x</option>
       </select>
     </div>
 
@@ -1502,10 +1607,19 @@
 
     <div class="ribbon-divider"></div>
 
-    <!-- RTL & Lists -->
+    <!-- RTL, Script & Lists -->
     <div class="tool-group">
-      <button class="strip-btn" id="rtlToggleBtn" onclick="toggleRTL()" title="Toggle Right-To-Left for Arabic">
+      <select class="tool-select" id="scriptLangSelect" onchange="setDocumentScript(this.value)" title="Switch Script / Language (English, Pashto, Urdu, Arabic)">
+        <option value="en">EN (LTR)</option>
+        <option value="ps">پښتو Pashto</option>
+        <option value="ur">اردو Urdu</option>
+        <option value="ar">عربي Arabic</option>
+      </select>
+      <button class="strip-btn" id="rtlToggleBtn" onclick="toggleRTL()" title="Toggle Right-To-Left (RTL)">
         ⇄ RTL
+      </button>
+      <button class="strip-btn" id="numeralToggleBtn" onclick="toggleEasternNumerals()" title="Convert Digits: 123 ⇄ ۱۲۳ (Selected text or active page)">
+        ۱۲۳/123
       </button>
       <button class="tool-btn" onclick="formatDoc('insertUnorderedList')" title="Bullet List">
         <svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
@@ -1562,14 +1676,31 @@
             <label>Template Presets</label>
             <select id="templateSelect" class="form-control" onchange="applyTemplate(this.value)">
               <option value="">-- Choose Preset --</option>
-              <option value="default">Standard Commercial Letter</option>
-              <option value="loi">Letter of Intent (LOI - Purchase)</option>
-              <option value="noc">Customs / Port NOC (Container Release)</option>
-              <option value="packing">Container & Cargo Packing Declaration</option>
-              <option value="receipt">Official Commercial Receipt</option>
-              <option value="bilingual">Bilingual Authorization (English / Arabic)</option>
-              <option value="proforma">Commercial Quotation / Proforma</option>
+              <optgroup label="English Commercial">
+                <option value="default">Standard Commercial Letter</option>
+                <option value="loi">Letter of Intent (LOI - Purchase)</option>
+                <option value="noc">Customs / Port NOC (Container Release)</option>
+                <option value="packing">Container & Cargo Packing Declaration</option>
+                <option value="receipt">Official Commercial Receipt</option>
+                <option value="proforma">Commercial Quotation / Proforma</option>
+              </optgroup>
+              <optgroup label="Pashto & Urdu (پښتو / اردو)">
+                <option value="pashto">Pashto Official Letter (پښتو رسمي لیک)</option>
+                <option value="urdu">Urdu Official Letter (اردو رسمی خط)</option>
+                <option value="bilingual_ps">Bilingual Letter (English / پښتو)</option>
+                <option value="bilingual_ur">Bilingual Letter (English / اردو)</option>
+                <option value="bilingual">Bilingual Authorization (English / Arabic)</option>
+              </optgroup>
             </select>
+          </div>
+
+          <div class="form-group">
+            <label>Date Format & Script</label>
+            <div class="grid-3" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px;">
+              <button class="btn" style="font-size:10.5px; padding:4px;" onclick="setLocalizedDocDate('en')" title="Set English Date">EN Date</button>
+              <button class="btn" style="font-size:10.5px; padding:4px;" onclick="setLocalizedDocDate('ps')" title="Set Pashto Date">پښتو نېټه</button>
+              <button class="btn" style="font-size:10.5px; padding:4px;" onclick="setLocalizedDocDate('ur')" title="Set Urdu Date">اردو تاریخ</button>
+            </div>
           </div>
 
           <div class="form-group">
@@ -1583,6 +1714,27 @@
           <button class="btn btn-success" style="width:100%;" onclick="saveLetterToHistory()">
             💾 Save Document to History
           </button>
+        </div>
+
+        <!-- Custom Uploaded Fonts (Pashto / Urdu .ttf, .woff2) -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <span>Custom Fonts (Pashto / Urdu)</span>
+            <span class="saved-badge" id="fontSavedBadge">0 Saved</span>
+          </div>
+          <p style="font-size:10.5px; color:var(--text-muted); line-height:1.4;">
+            Upload any <code>.ttf</code>, <code>.otf</code>, or <code>.woff2</code> font (e.g., Jameel Noori Nastaleeq, Bahij Zar) — saved & synced across devices.
+          </p>
+          <div class="grid-2">
+            <button class="btn btn-primary" onclick="document.getElementById('customFontInput').click()">+ Upload Font</button>
+            <button class="btn" onclick="resetEditorTypography()" title="Reset editor font & spacing to default">Reset Font</button>
+          </div>
+          <input type="file" id="customFontInput" accept=".ttf,.otf,.woff,.woff2" style="display:none" onchange="uploadCustomFont(event)">
+
+          <div class="form-group">
+            <label>Click custom font to apply:</label>
+            <div class="custom-font-list" id="customFontList"></div>
+          </div>
         </div>
 
         <!-- Saved Letterhead Backgrounds -->
@@ -1620,9 +1772,16 @@
           <input type="file" id="stampFileInput" accept="image/*" style="display:none" onchange="uploadStamp(event)">
 
           <div class="form-group" style="margin-top:2px;">
-            <button class="btn" style="background:linear-gradient(180deg,#ca8a04,#854d0e); color:#fff; width:100%;" onclick="toggle3DGoldSeal()">
-              🏅 Toggle 3D Embossed Gold Seal
-            </button>
+            <div style="display:flex; gap:5px;">
+              <button class="btn" style="flex:1.4; background:linear-gradient(180deg,#ca8a04,#854d0e); color:#fff;" onclick="toggle3DGoldSeal()">
+                🏅 3D Gold Seal
+              </button>
+              <select id="goldSealLangSelect" class="form-control" style="flex:1; font-size:10.5px;" onchange="setGoldSealLanguage(this.value)" title="3D Seal Text Language">
+                <option value="en">EN Seal</option>
+                <option value="ps">پښتو مهر</option>
+                <option value="ur">اردو مہر</option>
+              </select>
+            </div>
           </div>
 
           <div class="form-group">
@@ -1798,13 +1957,17 @@
 
       <!-- Floating Contextual Selection Bubble -->
       <div class="selection-bubble" id="selectionBubble">
-        <button class="bubble-btn" onclick="formatDoc('bold')" title="Bold"><b>B</b></button>
-        <button class="bubble-btn" onclick="formatDoc('italic')" title="Italic"><i>I</i></button>
-        <button class="bubble-btn" onclick="formatDoc('underline')" title="Underline"><u>U</u></button>
-        <button class="bubble-btn" onclick="formatDoc('strikeThrough')" title="Strikethrough"><s>S</s></button>
+        <button class="bubble-btn" onmousedown="event.preventDefault()" onclick="formatDoc('bold')" title="Bold"><b>B</b></button>
+        <button class="bubble-btn" onmousedown="event.preventDefault()" onclick="formatDoc('italic')" title="Italic"><i>I</i></button>
+        <button class="bubble-btn" onmousedown="event.preventDefault()" onclick="formatDoc('underline')" title="Underline"><u>U</u></button>
+        <button class="bubble-btn" onmousedown="event.preventDefault()" onclick="formatDoc('strikeThrough')" title="Strikethrough"><s>S</s></button>
         <div style="width:1px; height:16px; background:var(--border-color); margin:0 2px;"></div>
-        <button class="bubble-btn" onclick="formatDoc('formatBlock', '<h2>')" title="Heading 2">H2</button>
-        <button class="bubble-btn" onclick="formatDoc('formatBlock', '<p>')" title="Paragraph">¶</button>
+        <button class="bubble-btn" onmousedown="event.preventDefault()" onclick="formatDoc('formatBlock', '<h2>')" title="Heading 2">H2</button>
+        <button class="bubble-btn" onmousedown="event.preventDefault()" onclick="formatDoc('formatBlock', '<p>')" title="Paragraph">¶</button>
+        <div style="width:1px; height:16px; background:var(--border-color); margin:0 2px;"></div>
+        <button class="bubble-btn" style="width:auto; padding:0 5px; font-size:10.5px;" onmousedown="event.preventDefault()" onclick="setSelectionParagraphDir('rtl')" title="Set Paragraph RTL (Pashto/Urdu/Arabic)">RTL ¶</button>
+        <button class="bubble-btn" style="width:auto; padding:0 5px; font-size:10.5px;" onmousedown="event.preventDefault()" onclick="setSelectionParagraphDir('ltr')" title="Set Paragraph LTR (English)">LTR ¶</button>
+        <button class="bubble-btn" style="width:auto; padding:0 5px; font-size:10.5px;" onmousedown="event.preventDefault()" onclick="toggleEasternNumerals(true)" title="Toggle Digits 123 ⇄ ۱۲۳">۱۲۳</button>
       </div>
     </main>
   </div>
@@ -2266,11 +2429,16 @@
     const STAMP_LIST_KEY = 'aw_stamp_list_v6';
     const ACTIVE_STAMP_KEY = 'aw_active_stamp_v6';
     const SETTINGS_KEY = 'aw_settings_v6';
+    const CUSTOM_FONTS_KEY = 'aw_custom_fonts_v6';
+    const ACTIVE_CUSTOM_FONT_KEY = 'aw_active_custom_font_v6';
     const FIREBASE_CONFIG_KEY = 'aw_firebase_config_v2';
     const GDRIVE_CONFIG_KEY = 'aw_gdrive_config_v2';
 
     let bgVisible = true;
     let isRTL = false;
+    let currentScriptLang = 'en';
+    let lastEditorRange = null;
+    const registeredCustomFontNames = new Set();
     let is3DDeskMode = false;
     let isTriFoldActive = false;
     let currentZoom = 1;
@@ -2363,7 +2531,39 @@
 
       // Restore Local Stationery & probe GitHub Pages repository static assets
       await restoreSavedStationery();
+      await restoreCustomFonts();
       await checkRepositoryDefaultAssets();
+
+      // Sync UI script & RTL state with restored draft
+      const firstContentArea = document.querySelector('.content-area');
+      if (firstContentArea) {
+        const restoredDir = firstContentArea.getAttribute('dir');
+        const restoredLang = firstContentArea.getAttribute('lang') || (restoredDir === 'rtl' ? 'ar' : 'en');
+        if (restoredDir === 'rtl') {
+          isRTL = true;
+          currentScriptLang = restoredLang;
+          const rtlBtn = document.getElementById('rtlToggleBtn');
+          if (rtlBtn) {
+            rtlBtn.style.background = 'var(--accent)';
+            rtlBtn.style.color = '#fff';
+          }
+          const scriptSel = document.getElementById('scriptLangSelect');
+          if (scriptSel && ['en', 'ps', 'ur', 'ar'].includes(restoredLang)) {
+            scriptSel.value = restoredLang;
+          }
+        }
+        if (firstContentArea.style.fontFamily) {
+          const fontSel = document.getElementById('fontFamilySelect');
+          if (fontSel) {
+            for (const opt of fontSel.options) {
+              if (opt.value === firstContentArea.style.fontFamily) {
+                fontSel.value = opt.value;
+                break;
+              }
+            }
+          }
+        }
+      }
 
       applyAreaMargins();
       attachPageEvents();
@@ -2440,6 +2640,27 @@
       handleEditorInput();
     }
 
+    function setGoldSealLanguage(lang) {
+      const seal = document.getElementById('goldSealOverlay');
+      if (!seal) return;
+      const inner = seal.querySelector('.gold-seal-inner');
+      if (!inner) return;
+      const labels = {
+        en: { top: '★ AZAD WATTAN ★', bottom: 'OFFICIAL SEAL', font: 'inherit' },
+        ps: { top: '★ آزاد وطن ★', bottom: 'رسمي مهر', font: "'Scheherazade New', 'Noto Naskh Arabic', serif" },
+        ur: { top: '★ آزاد وطن ★', bottom: 'باضابطہ مہر', font: "'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif" }
+      };
+      const cfg = labels[lang] || labels.en;
+      const spans = inner.querySelectorAll('span');
+      if (spans.length >= 3) {
+        spans[0].innerText = cfg.top;
+        spans[2].innerText = cfg.bottom;
+        inner.style.fontFamily = cfg.font;
+      }
+      seal.style.display = 'flex';
+      handleEditorInput();
+    }
+
     /* =========================================================
        4. SIDEBAR & VIEW CONTROLS
        ========================================================= */
@@ -2469,7 +2690,12 @@
       const bubble = document.getElementById('selectionBubble');
       document.addEventListener('selectionchange', () => {
         const sel = window.getSelection();
+        const activeInsideEditor = document.activeElement && document.activeElement.closest('.content-area');
+
         if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
+          if (activeInsideEditor) {
+            lastEditorRange = null;
+          }
           bubble.classList.remove('visible');
           return;
         }
@@ -2479,10 +2705,11 @@
         const contentArea = (node.nodeType === 1 ? node : node.parentElement)?.closest('.content-area');
 
         if (contentArea) {
+          lastEditorRange = range.cloneRange();
           const rect = range.getBoundingClientRect();
           if (rect.width > 0 && rect.height > 0) {
-            bubble.style.top = `${rect.top - 42}px`;
-            bubble.style.left = `${rect.left + (rect.width / 2) - 80}px`;
+            bubble.style.top = `${Math.max(8, rect.top - 42)}px`;
+            bubble.style.left = `${Math.max(12, rect.left + (rect.width / 2) - 125)}px`;
             bubble.classList.add('visible');
             return;
           }
@@ -2922,6 +3149,157 @@
     }
 
     /* =========================================================
+       10B. CUSTOM FONT UPLOADER & PERSISTENCE (URDU / PASHTO)
+       ========================================================= */
+    async function registerCustomFontFace(fontObj) {
+      if (!fontObj || !fontObj.cssFamily || !fontObj.dataUrl) return false;
+      if (registeredCustomFontNames.has(fontObj.cssFamily)) return true;
+      try {
+        const face = new FontFace(fontObj.cssFamily, `url("${fontObj.dataUrl}")`);
+        const loaded = await face.load();
+        document.fonts.add(loaded);
+        registeredCustomFontNames.add(fontObj.cssFamily);
+        return true;
+      } catch (err) {
+        console.warn('Could not load custom font:', fontObj.name, err);
+        return false;
+      }
+    }
+
+    async function restoreCustomFonts() {
+      const fontList = (await dbGet(CUSTOM_FONTS_KEY)) || [];
+      for (const f of fontList) {
+        await registerCustomFontFace(f);
+      }
+      await renderCustomFontsUI();
+    }
+
+    async function renderCustomFontsUI() {
+      const fontList = (await dbGet(CUSTOM_FONTS_KEY)) || [];
+      const activeCustomFont = (await dbGet(ACTIVE_CUSTOM_FONT_KEY)) || '';
+
+      const badge = document.getElementById('fontSavedBadge');
+      if (badge) badge.innerText = `${fontList.length} Saved`;
+
+      const listContainer = document.getElementById('customFontList');
+      if (listContainer) {
+        if (fontList.length === 0) {
+          listContainer.innerHTML = `<div style="font-size:10.5px; color:var(--text-muted); padding:4px 0;">No custom font uploaded yet.</div>`;
+        } else {
+          listContainer.innerHTML = fontList.map(f => {
+            const safeName = f.name.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const isActive = (f.cssFamily === activeCustomFont);
+            return `
+              <div class="custom-font-item ${isActive ? 'active' : ''}" onclick="selectCustomFont('${f.id}')" title="Click to apply ${safeName}">
+                <div style="min-width:0; flex:1;">
+                  <div class="custom-font-preview" style="font-family:'${f.cssFamily}', sans-serif;">${safeName} — پښتو / اردو</div>
+                  <div class="custom-font-meta">${f.ext ? f.ext.toUpperCase() : 'FONT'} • Saved in Studio</div>
+                </div>
+                <button class="btn btn-danger" style="padding:2px 6px; font-size:10px; flex-shrink:0;" onclick="deleteCustomFont(event, '${f.id}')">✕</button>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      const optGroup = document.getElementById('customFontOptGroup');
+      if (optGroup) {
+        optGroup.innerHTML = fontList.map(f => {
+          const safeName = f.name.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          const val = `'${f.cssFamily}', 'Noto Naskh Arabic', serif`;
+          return `<option value="${val.replace(/"/g, '&quot;')}">${safeName}</option>`;
+        }).join('');
+      }
+    }
+
+    function uploadCustomFont(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      if (!['ttf', 'otf', 'woff', 'woff2'].includes(ext)) {
+        alert('Please upload a valid .ttf, .otf, .woff, or .woff2 font file.');
+        event.target.value = '';
+        return;
+      }
+
+      if (file.size > 4.5 * 1024 * 1024) {
+        if (!confirm('This font file is larger than 4.5 MB, which may take longer to sync across Firebase. Continue?')) {
+          event.target.value = '';
+          return;
+        }
+      }
+
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        const dataUrl = e.target.result;
+        const baseName = file.name.replace(/\.[^/.]+$/, '').trim();
+        const safeCssFamily = 'AWFont_' + baseName.replace(/[^a-zA-Z0-9_-]/g, '_') + '_' + (Date.now() % 10000);
+        const fontObj = {
+          id: 'fnt_' + Date.now(),
+          name: baseName,
+          ext: ext,
+          cssFamily: safeCssFamily,
+          dataUrl: dataUrl
+        };
+
+        const loaded = await registerCustomFontFace(fontObj);
+        if (!loaded) {
+          alert('Failed to load this font file. Make sure it is a valid TTF/OTF/WOFF/WOFF2 font.');
+          return;
+        }
+
+        let fontList = (await dbGet(CUSTOM_FONTS_KEY)) || [];
+        fontList.unshift(fontObj);
+        await dbSet(CUSTOM_FONTS_KEY, fontList);
+        await dbSet(ACTIVE_CUSTOM_FONT_KEY, safeCssFamily);
+        await renderCustomFontsUI();
+
+        const fontCss = `'${safeCssFamily}', 'Noto Naskh Arabic', serif`;
+        const fontSel = document.getElementById('fontFamilySelect');
+        if (fontSel) fontSel.value = fontCss;
+        changeFontFamily(fontCss);
+
+        showSyncToast(`✓ Font "${baseName}" loaded & saved!`);
+        syncAssetsToFirebase();
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    async function selectCustomFont(id) {
+      const fontList = (await dbGet(CUSTOM_FONTS_KEY)) || [];
+      const found = fontList.find(f => f.id === id);
+      if (!found) return;
+      await registerCustomFontFace(found);
+      await dbSet(ACTIVE_CUSTOM_FONT_KEY, found.cssFamily);
+      const fontCss = `'${found.cssFamily}', 'Noto Naskh Arabic', serif`;
+      const fontSel = document.getElementById('fontFamilySelect');
+      if (fontSel) fontSel.value = fontCss;
+      changeFontFamily(fontCss);
+      await renderCustomFontsUI();
+    }
+
+    async function deleteCustomFont(e, id) {
+      e.stopPropagation();
+      let fontList = (await dbGet(CUSTOM_FONTS_KEY)) || [];
+      const target = fontList.find(f => f.id === id);
+      fontList = fontList.filter(f => f.id !== id);
+      await dbSet(CUSTOM_FONTS_KEY, fontList);
+      const activeCustom = await dbGet(ACTIVE_CUSTOM_FONT_KEY);
+      if (target && activeCustom === target.cssFamily) {
+        await dbRemove(ACTIVE_CUSTOM_FONT_KEY);
+      }
+      await renderCustomFontsUI();
+      syncAssetsToFirebase();
+    }
+
+    function resetEditorTypography() {
+      setDocumentScript('en');
+      showSyncToast('Typography reset to default English');
+    }
+
+    /* =========================================================
        11. COMMERCIAL VAT TABLE & NUMBER TO WORDS
        ========================================================= */
     function numberToWords(num) {
@@ -3038,24 +3416,174 @@
     }
 
     /* =========================================================
-       12. ARABIC & RTL TOGGLE
+       12. ARABIC, PASHTO, URDU & RTL ENGINE
        ========================================================= */
-    function toggleRTL() {
-      isRTL = !isRTL;
+    function isNastaliqFont(fontStr) {
+      return /nastaliq|nastaleeq|gulzar/i.test(fontStr || '');
+    }
+
+    function getLocalizedFormattedDate(lang = 'en') {
+      const now = new Date();
+      try {
+        if (lang === 'ps') {
+          return new Intl.DateTimeFormat('ps-AF', { year: 'numeric', month: 'long', day: 'numeric' }).format(now);
+        }
+        if (lang === 'ur') {
+          return new Intl.DateTimeFormat('ur-PK', { year: 'numeric', month: 'long', day: 'numeric' }).format(now);
+        }
+        if (lang === 'ar') {
+          return new Intl.DateTimeFormat('ar-AE', { year: 'numeric', month: 'long', day: 'numeric' }).format(now);
+        }
+      } catch (e) {
+        // Fallback to standard localized formatting if ICU locale missing
+      }
+      return getFormattedDate();
+    }
+
+    function setLocalizedDocDate(lang) {
+      const dateStr = getLocalizedFormattedDate(lang);
+      document.querySelectorAll('.doc-date').forEach(el => el.innerText = dateStr);
+      handleEditorInput();
+      showSyncToast(`Date formatted (${lang.toUpperCase()})`);
+    }
+
+    function setDocumentScript(lang, skipEditorInput = false) {
+      currentScriptLang = lang || 'en';
+      const rtlScripts = ['ps', 'ur', 'ar'];
+      isRTL = rtlScripts.includes(currentScriptLang);
+
+      const scriptSel = document.getElementById('scriptLangSelect');
+      if (scriptSel) scriptSel.value = currentScriptLang;
+
       const btn = document.getElementById('rtlToggleBtn');
-      btn.style.background = isRTL ? 'var(--accent)' : 'linear-gradient(180deg, #1e293b, #0f172a)';
-      btn.style.color = isRTL ? '#fff' : 'var(--text-main)';
+      if (btn) {
+        btn.style.background = isRTL ? 'var(--accent)' : 'linear-gradient(180deg, #1e293b, #0f172a)';
+        btn.style.color = isRTL ? '#fff' : 'var(--text-main)';
+      }
+
+      const presets = {
+        en: { font: "Arial, sans-serif", lineHeight: "1.6", fontSize: "15px" },
+        ps: { font: "'Scheherazade New', 'Noto Naskh Arabic', serif", lineHeight: "1.8", fontSize: "16px" },
+        ur: { font: "'Noto Nastaliq Urdu', serif", lineHeight: "2.2", fontSize: "16px" },
+        ar: { font: "'Traditional Arabic', 'Amiri', Tahoma, sans-serif", lineHeight: "1.6", fontSize: "16px" }
+      };
+
+      const cfg = presets[currentScriptLang] || presets.en;
 
       document.querySelectorAll('.content-area').forEach(area => {
         area.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+        area.setAttribute('lang', currentScriptLang);
         area.style.textAlign = isRTL ? 'right' : 'left';
+        area.style.fontFamily = cfg.font;
+        area.style.lineHeight = cfg.lineHeight;
+        area.style.fontSize = cfg.fontSize;
       });
 
-      if (isRTL) {
-        document.getElementById('fontFamilySelect').value = "'Traditional Arabic', 'Amiri', Tahoma, sans-serif";
-        changeFontFamily("'Traditional Arabic', 'Amiri', Tahoma, sans-serif");
+      const fontSel = document.getElementById('fontFamilySelect');
+      if (fontSel) fontSel.value = cfg.font;
+      const lhSel = document.getElementById('lineHeightSelect');
+      if (lhSel) lhSel.value = cfg.lineHeight;
+      const fsSel = document.getElementById('fontSizeSelect');
+      if (fsSel) fsSel.value = cfg.fontSize;
+
+      if (!skipEditorInput) handleEditorInput();
+    }
+
+    function toggleRTL() {
+      const nextLang = isRTL ? 'en' : ((currentScriptLang && currentScriptLang !== 'en') ? currentScriptLang : 'ps');
+      setDocumentScript(nextLang);
+    }
+
+    function setSelectionParagraphDir(dir) {
+      const sel = window.getSelection();
+      let range = (sel && sel.rangeCount > 0) ? sel.getRangeAt(0) : lastEditorRange;
+      if (!range) return;
+
+      const node = range.commonAncestorContainer;
+      const el = (node.nodeType === 1 ? node : node.parentElement);
+      const area = el ? el.closest('.content-area') : null;
+      if (!area) return;
+
+      const blockSelector = 'p, h1, h2, h3, h4, h5, h6, li, blockquote, div:not(.content-area)';
+      const blocks = new Set();
+
+      const startEl = (range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement);
+      const startBlock = startEl ? startEl.closest(blockSelector) : null;
+      if (startBlock && area.contains(startBlock)) blocks.add(startBlock);
+
+      area.querySelectorAll(blockSelector).forEach(b => {
+        if (range.intersectsNode && range.intersectsNode(b)) {
+          blocks.add(b);
+        }
+      });
+
+      if (blocks.size === 0) {
+        area.setAttribute('dir', dir);
+        area.style.textAlign = dir === 'rtl' ? 'right' : 'left';
+      } else {
+        blocks.forEach(b => {
+          b.setAttribute('dir', dir);
+          b.style.textAlign = dir === 'rtl' ? 'right' : 'left';
+        });
       }
       handleEditorInput();
+    }
+
+    function toggleEasternNumerals(selectionOnly = false) {
+      const westernToEastern = { '0':'۰', '1':'۱', '2':'۲', '3':'۳', '4':'۴', '5':'۵', '6':'۶', '7':'۷', '8':'۸', '9':'۹' };
+      const easternToWestern = { '۰':'0', '۱':'1', '۲':'2', '۳':'3', '۴':'4', '۵':'5', '۶':'6', '۷':'7', '۸':'8', '۹':'9',
+                                 '٠':'0', '١':'1', '٢':'2', '٣':'3', '٤':'4', '٥':'5', '٦':'6', '٧':'7', '٨':'8', '٩':'9' };
+
+      const sel = window.getSelection();
+      let range = null;
+      if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
+        range = sel.getRangeAt(0);
+      } else if (lastEditorRange && !lastEditorRange.collapsed) {
+        range = lastEditorRange;
+      }
+
+      let rootNode = null;
+      if (range) {
+        const node = range.commonAncestorContainer;
+        const area = (node.nodeType === 1 ? node : node.parentElement)?.closest('.content-area');
+        if (area) {
+          const text = range.toString();
+          const hasEastern = /[۰-۹٠-٩]/.test(text);
+          const converted = hasEastern
+            ? text.replace(/[۰-۹٠-٩]/g, d => easternToWestern[d] || d)
+            : text.replace(/[0-9]/g, d => westernToEastern[d] || d);
+
+          sel.removeAllRanges();
+          sel.addRange(range);
+          document.execCommand('insertText', false, converted);
+          handleEditorInput();
+          showSyncToast(hasEastern ? 'Converted to Western numerals (123)' : 'Converted to Perso-Arabic numerals (۱۲۳)');
+          return;
+        }
+      }
+
+      if (selectionOnly) {
+        alert('Highlight text first or click inside a page to convert digits.');
+        return;
+      }
+
+      rootNode = document.querySelector('.content-area');
+      if (!rootNode) return;
+
+      const fullText = rootNode.innerText || '';
+      const hasEastern = /[۰-۹٠-٩]/.test(fullText);
+
+      const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT, null, false);
+      let textNode;
+      while ((textNode = walker.nextNode())) {
+        if (!textNode.nodeValue) continue;
+        textNode.nodeValue = hasEastern
+          ? textNode.nodeValue.replace(/[۰-۹٠-٩]/g, d => easternToWestern[d] || d)
+          : textNode.nodeValue.replace(/[0-9]/g, d => westernToEastern[d] || d);
+      }
+
+      handleEditorInput();
+      showSyncToast(hasEastern ? 'Converted page digits to 123' : 'Converted page digits to ۱۲۳');
     }
 
     /* =========================================================
@@ -3064,6 +3592,8 @@
     function applyTemplate(type) {
       if (!type) return;
       const dateStr = getFormattedDate();
+      const psDateStr = getLocalizedFormattedDate('ps');
+      const urDateStr = getLocalizedFormattedDate('ur');
       const refStr = document.getElementById('refInput').value;
       const comp = appSettings.companyName;
       const sig = appSettings.signatory;
@@ -3180,6 +3710,90 @@
           <br>
           <p><strong class="doc-signatory">${sig}</strong><br><span class="doc-company">${comp}</span></p>
         `,
+        pashto: `
+          <p><strong>نېټه:</strong> <span class="doc-date">${psDateStr}</span></p>
+          <p><strong>ګڼه (Ref):</strong> <span class="doc-ref">${refStr}</span></p>
+          <br>
+          <p><strong>محترم:</strong> <span class="doc-recipient">[د اړونده ادارې یا شرکت نوم]</span></p>
+          <p><strong>موضوع:</strong> <span class="doc-subject">د سوداګریزې همکارۍ او رسمي خبرتیا په اړه</span></p>
+          <br>
+          <p>السلام علیکم ورحمة الله وبرکاته،</p>
+          <br>
+          <p>موږ د <strong class="doc-company">${comp}</strong> له لوري تاسو ته د خپلې سوداګریزې همکارۍ ډاډ درکوو. دا لیک د اړونده بار وړلو، اسنادو تایید، او رسمي اجازې په موخه استول کېږي تر څو ټولې اداري چارې پر وخت او په بشپړ دقت سره ترسره شي.</p>
+          <p>مهرباني وکړئ د اړتیا په صورت کې زموږ له دفتر سره په مستقیم ډول اړیکه ونیسئ.</p>
+          <br><br>
+          <p>په درنښت،</p>
+          <br>
+          <p><strong class="doc-signatory">${sig}</strong><br><span class="doc-company">${comp}</span></p>
+        `,
+        urdu: `
+          <p><strong>تاریخ:</strong> <span class="doc-date">${urDateStr}</span></p>
+          <p><strong>حوالہ نمبر:</strong> <span class="doc-ref">${refStr}</span></p>
+          <br>
+          <p><strong>بخدمت:</strong> <span class="doc-recipient">[متعلقہ افسر / کمپنی کا نام]</span></p>
+          <p><strong>عنوان:</strong> <span class="doc-subject">تجارتی معاملات اور دستاویزات کی باضابطہ تصدیق</span></p>
+          <br>
+          <p>السلام علیکم ورحمۃ اللہ وبرکاتہ،</p>
+          <br>
+          <p>ہماری کمپنی <strong class="doc-company">${comp}</strong> کی جانب سے آپ کو مطلع کیا جاتا ہے کہ مذکورہ تجارتی سامان اور اس سے متعلقہ تمام دستاویزات مکمل اور مصدقہ ہیں۔ براہِ کرم متعلقہ کارروائی اور کلیئرنس کے عمل کو قواعد و ضوابط کے مطابق جلد از جلد مکمل فرمایا جائے۔</p>
+          <p>کسی بھی مزید معلومات یا تصدیق کے لیے ہمارے دفتر سے رابطہ کیا جا سکتا ہے۔</p>
+          <br><br>
+          <p>والسلام،</p>
+          <br>
+          <p><strong class="doc-signatory">${sig}</strong><br><span class="doc-company">${comp}</span></p>
+        `,
+        bilingual_ps: `
+          <div class="bilingual-grid">
+            <div dir="ltr" lang="en" style="font-family:Arial, sans-serif; font-size:14px; line-height:1.6;">
+              <p><strong>Date:</strong> ${dateStr}</p>
+              <p><strong>Ref:</strong> ${refStr}</p>
+              <p><strong>To:</strong> Customs & Trade Authority</p>
+              <br>
+              <p><strong>Subject: Official Commercial Authorization</strong></p>
+              <br>
+              <p>We, <strong>${comp}</strong>, hereby authorize our appointed representative to submit, clear, and receive all official shipping and customs documents on our behalf.</p>
+              <br><br>
+              <p><strong>${sig}</strong><br>${comp}</p>
+            </div>
+            <div dir="rtl" lang="ps" style="font-family:'Scheherazade New', 'Noto Naskh Arabic', serif; font-size:16px; line-height:1.8; text-align:right;">
+              <p><strong>نېټه:</strong> ${psDateStr}</p>
+              <p><strong>ګڼه:</strong> ${refStr}</p>
+              <p><strong>ته:</strong> د ګمرکونو او سوداګرۍ محترم ریاست</p>
+              <br>
+              <p><strong>موضوع: رسمي سوداګریز واکلیک</strong></p>
+              <br>
+              <p>موږ <strong>${comp}</strong> په دې توګه خپل ټاکل شوي استازي ته بشپړ واک ورکوو چې زموږ په استازیتوب د بار وړلو او ګمرکي تصفیې ټول رسمي اسناد وسپاري او ترلاسه یې کړي.</p>
+              <br><br>
+              <p><strong>${sig}</strong><br>${comp}</p>
+            </div>
+          </div>
+        `,
+        bilingual_ur: `
+          <div class="bilingual-grid">
+            <div dir="ltr" lang="en" style="font-family:Arial, sans-serif; font-size:14px; line-height:1.6;">
+              <p><strong>Date:</strong> ${dateStr}</p>
+              <p><strong>Ref:</strong> ${refStr}</p>
+              <p><strong>To:</strong> Customs & Port Authority</p>
+              <br>
+              <p><strong>Subject: Official Commercial Authorization</strong></p>
+              <br>
+              <p>We, <strong>${comp}</strong>, hereby authorize our appointed representative to submit, clear, and collect all official shipping documents on our behalf.</p>
+              <br><br>
+              <p><strong>${sig}</strong><br>${comp}</p>
+            </div>
+            <div dir="rtl" lang="ur" style="font-family:'Noto Nastaliq Urdu', serif; font-size:15px; line-height:2.2; text-align:right;">
+              <p><strong>تاریخ:</strong> ${urDateStr}</p>
+              <p><strong>حوالہ:</strong> ${refStr}</p>
+              <p><strong>بخدمت:</strong> متعلقہ کسٹم اور پورٹ اتھارٹی</p>
+              <br>
+              <p><strong>عنوان: باضابطہ تجارتی اجازت نامہ</strong></p>
+              <br>
+              <p>ہم، <strong>${comp}</strong>، اپنے نامزد نمائندے کو مکمل اختیار دیتے ہیں کہ وہ ہماری جانب سے تمام تجارتی اور کسٹم دستاویزات جمع کرائے اور کلیئرنس حاصل کرے۔</p>
+              <br><br>
+              <p><strong>${sig}</strong><br>${comp}</p>
+            </div>
+          </div>
+        `,
         bilingual: `
           <div class="bilingual-grid">
             <div dir="ltr">
@@ -3193,7 +3807,7 @@
               <br><br>
               <p><strong>Authorized Signatory</strong><br>${comp}</p>
             </div>
-            <div dir="rtl" style="font-family:'Traditional Arabic', Amiri, Tahoma; font-size:16px;">
+            <div dir="rtl" lang="ar" style="font-family:'Traditional Arabic', Amiri, Tahoma; font-size:16px; text-align:right;">
               <p><strong>التاريخ:</strong> ${dateStr}</p>
               <p><strong>الإشارة:</strong> ${refStr}</p>
               <p><strong>إلى:</strong> إدارة الموانئ والجمارك الموقرة</p>
@@ -3237,6 +3851,13 @@
 
       if (templates[type]) {
         firstArea.innerHTML = templates[type];
+        if (type === 'pashto') {
+          setDocumentScript('ps', true);
+        } else if (type === 'urdu') {
+          setDocumentScript('ur', true);
+        } else {
+          setDocumentScript('en', true);
+        }
         generateDocQRCode();
         handleEditorInput();
       }
@@ -3664,6 +4285,11 @@
           }
           hasStationeryChanges = true;
         }
+        if (remoteAssets.customFonts && Array.isArray(remoteAssets.customFonts)) {
+          await dbSet(CUSTOM_FONTS_KEY, remoteAssets.customFonts);
+          await restoreCustomFonts();
+          hasStationeryChanges = true;
+        }
 
         if (hasStationeryChanges) {
           await renderAssetGalleries();
@@ -3721,6 +4347,7 @@
           activeBg: (await dbGet(ACTIVE_BG_KEY)) || '',
           stampList: (await dbGet(STAMP_LIST_KEY)) || [],
           activeStamp: (await dbGet(ACTIVE_STAMP_KEY)) || '',
+          customFonts: (await dbGet(CUSTOM_FONTS_KEY)) || [],
           updatedAt: lastLocalAssetUpdate
         };
         await firebaseDb.ref(`azad_wattan_studio/${channel}/assets`).set(assetsPayload);
@@ -3762,6 +4389,7 @@
             activeBg: (await dbGet(ACTIVE_BG_KEY)) || '',
             stampList: (await dbGet(STAMP_LIST_KEY)) || [],
             activeStamp: (await dbGet(ACTIVE_STAMP_KEY)) || '',
+            customFonts: (await dbGet(CUSTOM_FONTS_KEY)) || [],
             updatedAt: lastLocalAssetUpdate
           }
         };
@@ -3770,7 +4398,8 @@
         updateCloudStatus('synced', '🔥 Firebase Live');
         const bgCount = fullCloudPayload.assets.bgList.length;
         const stampCount = fullCloudPayload.assets.stampList.length;
-        alert(`Successfully pushed entire studio to Firebase!\n• ${bgCount} Letterhead Background(s)\n• ${stampCount} Stamp(s) & Signature(s)\n• Active Draft Document\n• ${history.length} Saved Letters in History`);
+        const fontCount = fullCloudPayload.assets.customFonts.length;
+        alert(`Successfully pushed entire studio to Firebase!\n• ${bgCount} Letterhead Background(s)\n• ${stampCount} Stamp(s) & Signature(s)\n• ${fontCount} Custom Font(s)\n• Active Draft Document\n• ${history.length} Saved Letters in History`);
       } catch (err) {
         alert('Failed pushing to Firebase: ' + err.message);
         updateCloudStatus('error', 'Push Failed');
@@ -3815,6 +4444,10 @@
             } else {
               await dbRemove(ACTIVE_STAMP_KEY);
             }
+          }
+          if (data.assets.customFonts && Array.isArray(data.assets.customFonts)) {
+            await dbSet(CUSTOM_FONTS_KEY, data.assets.customFonts);
+            await restoreCustomFonts();
           }
           await restoreSavedStationery();
         }
@@ -4295,7 +4928,8 @@
           bgList: (await dbGet(BG_LIST_KEY)) || [],
           activeBg: await dbGet(ACTIVE_BG_KEY),
           stampList: (await dbGet(STAMP_LIST_KEY)) || [],
-          activeStamp: await dbGet(ACTIVE_STAMP_KEY)
+          activeStamp: await dbGet(ACTIVE_STAMP_KEY),
+          customFonts: (await dbGet(CUSTOM_FONTS_KEY)) || []
         };
 
         const now = new Date();
@@ -4419,6 +5053,7 @@
         if (data.activeBg) await dbSet(ACTIVE_BG_KEY, data.activeBg);
         if (data.stampList) await dbSet(STAMP_LIST_KEY, data.stampList);
         if (data.activeStamp) await dbSet(ACTIVE_STAMP_KEY, data.activeStamp);
+        if (data.customFonts) await dbSet(CUSTOM_FONTS_KEY, data.customFonts);
 
         alert('Backup successfully restored from Google Drive! Reloading studio...');
         location.reload();
@@ -4456,7 +5091,8 @@
         bgList: (await dbGet(BG_LIST_KEY)) || [],
         activeBg: await dbGet(ACTIVE_BG_KEY),
         stampList: (await dbGet(STAMP_LIST_KEY)) || [],
-        activeStamp: await dbGet(ACTIVE_STAMP_KEY)
+        activeStamp: await dbGet(ACTIVE_STAMP_KEY),
+        customFonts: (await dbGet(CUSTOM_FONTS_KEY)) || []
       };
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -4479,6 +5115,7 @@
           if (data.activeBg) await dbSet(ACTIVE_BG_KEY, data.activeBg);
           if (data.stampList) await dbSet(STAMP_LIST_KEY, data.stampList);
           if (data.activeStamp) await dbSet(ACTIVE_STAMP_KEY, data.activeStamp);
+          if (data.customFonts) await dbSet(CUSTOM_FONTS_KEY, data.customFonts);
           alert('Backup successfully restored! Reloading studio...');
           location.reload();
         } catch (err) {
@@ -4489,12 +5126,15 @@
     }
 
     async function clearSavedAssets() {
-      if (!confirm('Clear all saved letterhead backgrounds and stamps from database?')) return;
+      if (!confirm('Clear all saved letterhead backgrounds, stamps, and custom fonts from database?')) return;
       await dbRemove(BG_LIST_KEY);
       await dbRemove(ACTIVE_BG_KEY);
       await dbRemove(STAMP_LIST_KEY);
       await dbRemove(ACTIVE_STAMP_KEY);
+      await dbRemove(CUSTOM_FONTS_KEY);
+      await dbRemove(ACTIVE_CUSTOM_FONT_KEY);
       renderAssetGalleries();
+      renderCustomFontsUI();
       syncAssetsToFirebase();
     }
 
@@ -4549,12 +5189,73 @@
       formatDoc('hiliteColor', val);
     }
 
+    function applyStyleToSelection(styleProps) {
+      const sel = window.getSelection();
+      let range = null;
+      if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
+        range = sel.getRangeAt(0);
+      } else if (lastEditorRange && !lastEditorRange.collapsed) {
+        range = lastEditorRange;
+      }
+      if (!range) return false;
+
+      const node = range.commonAncestorContainer;
+      const area = (node.nodeType === 1 ? node : node.parentElement)?.closest('.content-area');
+      if (!area) return false;
+
+      const span = document.createElement('span');
+      Object.assign(span.style, styleProps);
+
+      try {
+        const fragment = range.extractContents();
+        span.appendChild(fragment);
+        range.insertNode(span);
+        const newRange = document.createRange();
+        newRange.selectNodeContents(span);
+        sel.removeAllRanges();
+        sel.addRange(newRange);
+        lastEditorRange = newRange.cloneRange();
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function changeFontFamily(font) {
-      document.querySelectorAll('.content-area').forEach(el => el.style.fontFamily = font);
+      const styleProps = { fontFamily: font };
+      if (isNastaliqFont(font)) {
+        styleProps.lineHeight = '2.2';
+      }
+
+      if (applyStyleToSelection(styleProps)) {
+        handleEditorInput();
+        showSyncToast('Applied font to selected text');
+        return;
+      }
+
+      document.querySelectorAll('.content-area').forEach(el => {
+        el.style.fontFamily = font;
+        if (isNastaliqFont(font)) {
+          const curLh = parseFloat(el.style.lineHeight || '1.6');
+          if (curLh < 2.1) {
+            el.style.lineHeight = '2.2';
+            const lhSel = document.getElementById('lineHeightSelect');
+            if (lhSel) lhSel.value = '2.2';
+          }
+        } else if (el.style.lineHeight === '2.2' || el.style.lineHeight === '2.4') {
+          el.style.lineHeight = '1.6';
+          const lhSel = document.getElementById('lineHeightSelect');
+          if (lhSel) lhSel.value = '1.6';
+        }
+      });
       handleEditorInput();
     }
 
     function changeFontSize(size) {
+      if (applyStyleToSelection({ fontSize: size })) {
+        handleEditorInput();
+        return;
+      }
       document.querySelectorAll('.content-area').forEach(el => el.style.fontSize = size);
       handleEditorInput();
     }
@@ -4622,6 +5323,12 @@
       const firstBg = document.querySelector('.bg-image');
       const firstBgSrc = firstBg ? firstBg.src : '';
 
+      const firstArea = document.querySelector('.content-area');
+      const inheritedFont = firstArea?.style.fontFamily || '';
+      const inheritedLh = firstArea?.style.lineHeight || '';
+      const inheritedSize = firstArea?.style.fontSize || '';
+      const rtlStyle = isRTL ? `dir="rtl" lang="${currentScriptLang || 'ps'}" style="text-align:right;${inheritedFont ? ` font-family:${inheritedFont};` : ''}${inheritedLh ? ` line-height:${inheritedLh};` : ''}${inheritedSize ? ` font-size:${inheritedSize};` : ''}"` : '';
+
       const wrapperDiv = document.createElement('div');
       wrapperDiv.className = 'page-wrapper';
       wrapperDiv.id = `page-wrapper-${pageCount}`;
@@ -4640,7 +5347,7 @@
           </div>
           <div class="watermark-overlay" id="watermarkPage${pageCount}">${currentWatermark !== 'none' ? currentWatermark : ''}</div>
           <img class="bg-image" src="${firstBgSrc}" alt="Letterhead Background" style="visibility: ${bgVisible ? 'visible' : 'hidden'}">
-          <div class="content-area" contenteditable="true" oninput="handleEditorInput()" ${isRTL ? 'dir="rtl" style="text-align:right;"' : ''}>
+          <div class="content-area" contenteditable="true" oninput="handleEditorInput()" ${rtlStyle}>
             <p><strong>Ref No:</strong> <span class="doc-ref">${document.getElementById('refInput').value}</span> (Continued - Page ${pageCount})</p>
             <br>
             <p>Continue typing here...</p>
@@ -4722,10 +5429,13 @@
       location.reload();
     }
 
-    function printDocument() {
+    async function printDocument() {
       const title = (document.getElementById('docHeaderTitle').value || 'Letter').replace(/[^a-zA-Z0-9-_ ]/g, '').trim().replace(/\s+/g, '_');
       const originalTitle = document.title;
       document.title = title || 'Azad_Wattan_Trade_Letter';
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
       window.print();
       setTimeout(() => { document.title = originalTitle; }, 1200);
     }
